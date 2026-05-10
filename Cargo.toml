@@ -1,0 +1,25 @@
+[package]
+name = "discrete_math_course_work"
+authors = ["nh4tco4 <youtodayhoware@gmail.com>"]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+include = ["LICENSE-MIT", "**/*.rs", "Cargo.toml"]
+rust-version = "1.95"
+
+[package.metadata.docs.rs]
+all-features = true
+targets = ["wasm32-unknown-unknown"]
+
+[dependencies]
+egui = "0.34.2"
+eframe = { version = "0.34.2", feature = ["wasm-bindgen"] }
+log = "0.4.29"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-sys = "0.3.98"
+wasm-bindgen-futures = "0.4.71"
+wasm-bindgen = "0.2.121"
+
+[profile.dev.package."*"]
+opt-level = 2
