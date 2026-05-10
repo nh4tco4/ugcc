@@ -1,3 +1,5 @@
+use egui::{ThemePreference, epaint::WHITE_UV};
+
 use crate::{
     matrix_input_page::{self, MatrixInputPage},
     render_matrix_input,
@@ -19,15 +21,16 @@ impl Default for App {
     fn default() -> Self {
         Self {
             current_page: CurrentPage::InputMatrix,
-            matrix_input: MatrixInputPage::default(),
+            matrix_input: MatrixInputPage::new(4),
         }
     }
 }
 
 impl App {
     /// Called once before the first frame.
-    pub fn new(_cc: &eframe::CreationContext<'_>) -> Self {
+    pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
         // `cc.egui_ctx.set_visuals` and `cc.egui_ctx.set_fonts`.
+        cc.egui_ctx.set_theme(ThemePreference::Light);
         Default::default()
     }
 }

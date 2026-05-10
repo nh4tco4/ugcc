@@ -13,8 +13,9 @@ targets = ["wasm32-unknown-unknown"]
 
 [dependencies]
 egui = "0.34.2"
-eframe = { version = "0.34.2", feature = ["wasm-bindgen"] }
+eframe = "0.34.2"
 log = "0.4.29"
+wasm-bindgen = "0.2.121"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 web-sys = "0.3.98"

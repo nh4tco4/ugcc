@@ -1,4 +1,4 @@
-pub fn find_components(matrix: Vec<Vec<usize>>) -> Vec<Vec<usize>> {
+pub fn find_components(matrix: Vec<Vec<bool>>) -> Vec<Vec<usize>> {
     let graph = matrix_to_list(matrix);
 
     let graph_len = graph.len();
@@ -15,13 +15,13 @@ pub fn find_components(matrix: Vec<Vec<usize>>) -> Vec<Vec<usize>> {
     components
 }
 
-fn matrix_to_list(matrix: Vec<Vec<usize>>) -> Vec<Vec<usize>> {
+fn matrix_to_list(matrix: Vec<Vec<bool>>) -> Vec<Vec<usize>> {
     let matrix_len = matrix.len();
     let mut list: Vec<Vec<usize>> = vec![];
 
     for i in 0..matrix_len {
         for j in 0..matrix_len {
-            if matrix[i][j] == 1 {
+            if matrix[i][j] == true {
                 list[i].push(j);
             }
         }
